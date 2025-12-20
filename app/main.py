@@ -1,7 +1,10 @@
 from fastapi import FastAPI
+from app.api.v1.health import router as health_router
 
 app = FastAPI(title="UOIP Backend")
 
-@app.get("/")
-def health_check():
-    return {"status": "ok"}
+app.include_router(
+    health_router,
+    prefix="/api/v1",
+    tags=["Health"]
+)
